@@ -7,7 +7,11 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "start": "node index.js",
+    "build:schema": "tsx scripts/buildSchema.ts",
+    "codegen": "graphql-codegen",
+    "build": "npm run build:schema && npm run codegen && tsc",
+    "start": "node dist/index.js",
+    "dev": "npm run build:schema && npm run codegen && tsx watch index.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
@@ -22,6 +26,8 @@
   "dependencies": {
     "@apollo/server": "5.5.1",
     "@as-integrations/koa": "1.1.1",
+    "@graphql-tools/merge": "^9.0.4",
+    "@graphql-tools/schema": "^10.0.3",
     "@koa/cors": "5.0.0",
     "@koa/router": "13.1.1",
     "axios": "1.15.2",
@@ -31,15 +37,24 @@
     "koa": "3.1.2",
     "koa-bodyparser": "4.3.0",
     "lodash": "4.18.1",
-    "winston": "3.2.1"
+    "winston": "3.19.0"
   },
   "devDependencies": {
+    "@graphql-codegen/cli": "^5.0.2",
+    "@graphql-codegen/typescript": "^4.0.7",
+    "@graphql-codegen/typescript-resolvers": "^4.1.0",
     "@types/axios": "0.14.0",
-    "@types/koa": "3.0.2",
-    "@types/lodash": "4.14.182",
+    "@types/koa": "^2.15.0",
+    "@types/koa__cors": "^5.0.0",
+    "@types/koa__router": "^12.0.4",
+    "@types/koa-bodyparser": "^5.0.1",
+    "@types/lodash": "^4.17.4",
+    "@types/node": "^20.12.12",
     "eslint": "6.8.0",
     "eslint-config-airbnb-base": "14.1.0",
-    "eslint-plugin-import": "2.20.2"
+    "eslint-plugin-import": "2.20.2",
+    "tsx": "^4.11.0",
+    "typescript": "^5.4.5"
   },
   "volta": {
     "node": "20.19.0"
